@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TAPELIMP - Higienização e Impermeabilização</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+html{
+scroll-behavior:smooth;
+}
+
+body{
+background:#f3f4f6;
+color:#1f2937;
+}
+
+/* ===== HEADER GLASS ===== */
+header{
+position:fixed;
+width:100%;
+top:0;
+z-index:1000;
+padding:20px 8%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+background:rgba(15,23,42,0.75);
+backdrop-filter:blur(12px);
+border-bottom:1px solid rgba(255,255,255,0.1);
+}
+
+header h2{
+font-weight:700;
+color:#60a5fa;
+}
+
+nav a{
+color:white;
+margin-left:25px;
+text-decoration:none;
+font-weight:500;
+transition:0.3s;
+}
+
+nav a:hover{
+color:#60a5fa;
+}
+
+/* ===== HERO ===== */
+.hero{
+height:100vh;
+background:linear-gradient(135deg,#0f172a,#1e40af);
+color:white;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:0 20px;
+}
+
+.hero h1{
+font-size:52px;
+letter-spacing:2px;
+margin-bottom:15px;
+}
+
+.hero h1 span{
+color:#60a5fa;
+}
+
+.hero p{
+margin:15px 0 25px 0;
+font-size:18px;
+max-width:600px;
+opacity:0.9;
+}
+
+/* ===== BOTÕES ===== */
+.btn{
+padding:15px 35px;
+border:none;
+border-radius:50px;
+font-weight:600;
+cursor:pointer;
+transition:0.4s;
+margin:10px;
+}
+
+.btn-primary{
+background:linear-gradient(135deg,#3b82f6,#2563eb);
+color:white;
+box-shadow:0 10px 25px rgba(59,130,246,0.4);
+}
+
+.btn-primary:hover{
+transform:translateY(-4px);
+box-shadow:0 15px 35px rgba(59,130,246,0.6);
+}
+
+.btn-outline{
+background:white;
+color:#1e3a8a;
+}
+
+/* ===== SEÇÕES ===== */
+section{
+padding:120px 8%;
+}
+
+.section-title{
+text-align:center;
+margin-bottom:60px;
+}
+
+.section-title h2{
+font-size:32px;
+margin-bottom:10px;
+}
+
+/* ===== SERVIÇOS ===== */
+.cards{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:30px;
+}
+
+.card{
+background:white;
+padding:35px;
+border-radius:20px;
+box-shadow:0 15px 35px rgba(0,0,0,0.08);
+transition:0.4s;
+border:1px solid #e5e7eb;
+opacity:0;
+transform:translateY(40px);
+}
+
+.card.show{
+opacity:1;
+transform:translateY(0);
+}
+
+.card:hover{
+transform:translateY(-10px);
+box-shadow:0 20px 45px rgba(0,0,0,0.15);
+}
+
+/* ===== GALERIA ===== */
+#galeria{
+background:#f8fafc;
+}
+
+.image-cards{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+gap:30px;
+}
+
+.image-card{
+position:relative;
+border-radius:25px;
+overflow:hidden;
+box-shadow:0 20px 45px rgba(0,0,0,0.15);
+transition:0.4s;
+opacity:0;
+transform:translateY(40px);
+}
+
+.image-card.show{
+opacity:1;
+transform:translateY(0);
+}
+
+.image-card img{
+width:100%;
+height:450px; /* mantive igual ao seu */
+object-fit:cover;
+transition:0.5s;
+}
+
+.image-card:hover{
+transform:translateY(-12px);
+}
+
+.image-card:hover img{
+transform:scale(1.08);
+}
+
+.overlay{
+position:absolute;
+bottom:0;
+width:100%;
+background:linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+color:white;
+padding:25px;
+}
+
+/* ===== DEPOIMENTOS ===== */
+.testimonials{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:30px;
+}
+
+.testimonial{
+background:white;
+padding:30px;
+border-radius:20px;
+box-shadow:0 10px 30px rgba(0,0,0,0.05);
+}
+
+/* ===== CONTATO ===== */
+.contact-box{
+display:flex;
+flex-wrap:wrap;
+gap:40px;
+}
+
+.contact-info{
+flex:1;
+}
+
+.contact-action{
+flex:1;
+background:#0f172a;
+color:white;
+padding:50px;
+border-radius:25px;
+text-align:center;
+}
+
+/* ===== FOOTER ===== */
+footer{
+background:#0f172a;
+color:white;
+text-align:center;
+padding:30px;
+}
+
+/* ===== WHATS FLOAT ===== */
+.whatsapp-float{
+position:fixed;
+bottom:20px;
+right:20px;
+background:#25D366;
+color:white;
+padding:15px 18px;
+border-radius:50%;
+font-size:22px;
+text-decoration:none;
+box-shadow:0 4px 15px rgba(0,0,0,0.3);
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h2>TAPELIMP</h2>
+<nav>
+<a href="#inicio">Início</a>
+<a href="#servicos">Serviços</a>
+<a href="#galeria">Galeria</a>
+<a href="#depoimentos">Depoimentos</a>
+<a href="#contato">Contato</a>
+</nav>
+</header>
+
+<section class="hero" id="inicio">
+<h1>TAPE<span>LIMP</span></h1>
+<p>Especialistas em higienização e impermeabilização de estofados.
+Cuidado profissional para o conforto da sua casa.</p>
+<button class="btn btn-primary" onclick="enviarWhats()">Solicitar Orçamento</button>
+<button class="btn btn-outline" onclick="scrollContato()">Fale Conosco</button>
+</section>
+
+<section id="servicos">
+<div class="section-title">
+<h2>Nossos Serviços</h2>
+</div>
+
+<div class="cards">
+<div class="card">
+<h3>Higienização de Sofás</h3>
+<p>Remoção profunda de sujeira, ácaros e bactérias.</p>
+</div>
+
+<div class="card">
+<h3>Impermeabilização</h3>
+<p>Proteção contra líquidos e manchas.</p>
+</div>
+
+<div class="card">
+<h3>Limpeza Automotiva</h3>
+<p>Higienização completa do interior do veículo.</p>
+</div>
+</div>
+</section>
+
+<section id="galeria">
+<div class="section-title">
+<h2>Por que escolher a TAPELIMP?</h2>
+<p>Conheça nossos diferenciais e serviços</p>
+</div>
+
+<div class="image-cards">
+
+<div class="image-card">
+<img src="imagens/card1.jpeg.jpeg">
+<div class="overlay">
+<h3>Mais Saúde e Conforto</h3>
+<p>Prolongue a vida útil dos seus estofados</p>
+</div>
+</div>
+
+<div class="image-card">
+<img src="imagens/card2.jpg.jpeg" alt="">
+<div class="overlay">
+<h3>Nossos Serviços</h3>
+<p>Higienização, impermeabilização e limpeza automotiva</p>
+</div>
+</div>
+
+</div>
+</section>
+
+<section id="depoimentos">
+<div class="section-title">
+<h2>O que nossos clientes dizem</h2>
+</div>
+
+<div class="testimonials">
+<div class="testimonial">
+<p>"Serviço impecável. Recomendo demais!"</p>
+<strong>Mariana Silva</strong>
+</div>
+
+<div class="testimonial">
+<p>"Atendimento excelente e resultado perfeito."</p>
+<strong>Carlos Oliveira</strong>
+</div>
+</div>
+</section>
+
+<section id="contato">
+<div class="section-title">
+<h2>Entre em Contato</h2>
+</div>
+
+<div class="contact-box">
+<div class="contact-info">
+<p><strong>Localização:</strong> Foz do Iguaçu - PR</p>
+<p><strong>WhatsApp:</strong> (45) 99101-1119</p>
+<p><strong>Horário:</strong> Seg - Sex 8h às 18h</p>
+</div>
+
+<div class="contact-action">
+<h3>Orçamento Rápido</h3>
+<p>Envie uma mensagem pelo WhatsApp.</p>
+<br>
+<button class="btn btn-primary" onclick="enviarWhats()">Chamar no WhatsApp</button>
+</div>
+</div>
+</section>
+
+<footer>
+</footer>
+
+<a href="#" class="whatsapp-float" onclick="enviarWhats()">💬</a>
+
+<script>
+function enviarWhats(){
+let numero = "5545991011119";
+let mensagem = "Olá! Gostaria de solicitar um orçamento para higienização.";
+let url = "https://wa.me/" + numero + "?text=" + encodeURIComponent(mensagem);
+window.open(url, "_blank");
+}
+
+function scrollContato(){
+document.getElementById("contato").scrollIntoView({behavior:"smooth"});
+}
+
+/* ANIMAÇÃO AO ROLAR */
+const observer = new IntersectionObserver(entries=>{
+entries.forEach(entry=>{
+if(entry.isIntersecting){
+entry.target.classList.add("show");
+}
+});
+});
+
+document.querySelectorAll(".card, .image-card").forEach(el=>{
+observer.observe(el);
+});
+</script>
+
+</body>
+</html>
